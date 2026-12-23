@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIKUT -</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #232323; /* Fundo escuro externo */
+    font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .slide-container {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    aspect-ratio: 16 / 9;
+    background-color: #1E1E1E; /* Fundo escuro do slide */
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    container-type: inline-size;
+  }
+
+  /* Logótipo SIN (Laranja) - Rodado e posicionado no topo esquerdo */
+  .logo-box {
+    position: absolute;
+    top: 41%; /* Posição ajustada baseada no centro da rotação */
+    left: -12.5%;
+    width: 49%;
+    height: 19%;
+    background-color: transparent;
+    background-image: url('TRAC-Logotipo-RGB_Sólido 1.png');
+    background-size: 91%;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: rotate(-90deg);
+  }
+
+  /* Tipografia Vertical - EPIKUT e  */
+  .text-epikut {
+    position: absolute;
+    left: 19%;
+    bottom: 10.2%;
+    transform-origin: left bottom;
+    transform: rotate(-90deg);
+    font-size: 4cqw;
+    font-weight: 800;
+    color: #e0e0e0;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  /* Content Content (Área Branca e Cinzenta) */
+  .content-area-white {
+    position: absolute;
+    top: 10%;
+    left: 28%;
+    width: 60%;
+    height: 80%;
+    background-color: #ffffff;
+  }
+
+  .content-area-grey {
+    position: absolute;
+    top: 10%;
+    left: 28%;
+    width: 42%;
+    height: 80%;
+    background-color: #d9d9d9;
+  }
+
+  /* Imagens */
+  /* Imagem Principal (Implante com fluido) */
+  .image-sin1 {
+    position: absolute;
+    top: 12%;
+    left: 24%; /* Sai um pouco da caixa cinzenta para a esquerda */
+    width: 50%;
+    height: 76%;
+    background-image: url('TRAC1.jpg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 2; /* Fica por cima do fundo cinzento */
+  }
+
+  /* Imagem Superior Direita (Implante dourado vertical) */
+  .image-sin3 {
+    position: absolute;
+    top: 10%;
+    left: 69%;
+    width: 20%;
+    height: 45%;
+    background-image: url('TRAC4.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Imagens Inferiores (Lado a lado) */
+  .image-sin4 {
+    position: absolute;
+    bottom: 22%;
+    left: 62%;
+    width: 12%;
+    height: 22%;
+    background-image: url('.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .image-sin2 {
+    position: absolute;
+    bottom: 16%;
+    left: 70%;
+    width: 18%;
+    height: 22%;
+    background-image: url('TRAC3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Controlos de Navegação (Setas) */
+  .cyan-box {
+    position: absolute;
+    bottom: 10%;
+    left: 70%;
+    width: 18%;
+    height: 10%;
+    background-color: transparent; /* O fundo é a própria caixa branca base */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+  }
+</style>
+</head>
+<body>
+
+  <div class="slide-container">
+    <!-- Bloco Logótipo -->
+    <div class="logo-box"></div>
+
+    <!-- Tipografia Vertical -->
+    <div class="text-epikut">PROJECT</div>
+    <div class="text-">
+      <div class="-line"></div>
+      <span class="proposta-word"></span>
+    </div>
+
+    <!-- Base do Conteúdo -->
+    <div class="content-area-white"></div>
+    <div class="content-area-grey"></div>
+
+    <!-- Imagens -->
+    <div class="image-sin1"></div>
+    <div class="image-sin3"></div>
+    <div class="image-sin4"></div>
+    <div class="image-sin2"></div>
+
+    <!-- Barra Inferior Direita -->
+    <div class="cyan-box">
+      
+    </div>
+  </div>
+
+</body>
+</html>
