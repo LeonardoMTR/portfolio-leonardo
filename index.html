@@ -1,30 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leonardo Rodrigues | Industrial Product Design &amp; UX Research</title>
-  
-  <!-- Tailwind CSS CDN -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Space Grotesk, Playfair Display (editorial italic), Plus Jakarta Sans, JetBrains Mono -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
+
   <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
 
   <script>
-    function handleImageFallback(imgEl, codeName) {
+    function handleImageFallback(imgEl) {
       if (!imgEl) return;
       imgEl.style.display = 'none';
       if (imgEl.parentElement) {
         const vectorFallback = imgEl.parentElement.querySelector('.fallback-vector');
-        if (vectorFallback) {
-          vectorFallback.classList.remove('hidden');
-        }
+        if (vectorFallback) vectorFallback.classList.remove('hidden');
       }
     }
   </script>
@@ -40,7 +35,6 @@
       --text-primary: #F5F5F7;
       --text-secondary: #C8C8CC;
       --text-muted: #8E8E93;
-      --accent-interactive: #942E17;
       --accent-bright: #E85D45;
       --accent-cyan: #00A4B4;
       --status-red: #D6392D;
@@ -75,18 +69,17 @@
       --accent-bright: #FFD700 !important;
     }
 
-    body.a11y-dyslexic-spacing { letter-spacing: 0.08em !important; word-spacing: 0.16em !important; line-height: 2 !important; }
-
-    .a11y-reading-highlight {
-      outline: 3px solid #E85D45 !important;
-      outline-offset: 4px !important;
-      background-color: rgba(232, 93, 69, 0.18) !important;
-      border-radius: 6px !important;
+    body.a11y-dyslexic-spacing {
+      letter-spacing: 0.08em !important;
+      word-spacing: 0.16em !important;
+      line-height: 2 !important;
     }
 
     #reading-ruler {
       position: fixed; left: 0; width: 100vw; height: 38px;
-      background: rgba(232, 93, 69, 0.12); border-top: 2px solid #E85D45; border-bottom: 2px solid #E85D45;
+      background: rgba(232, 93, 69, 0.12);
+      border-top: 2px solid #E85D45;
+      border-bottom: 2px solid #E85D45;
       pointer-events: none; z-index: 9999; transform: translateY(-50%); display: none;
     }
 
@@ -101,8 +94,8 @@
       background-color: #FAF8F5; color: #17181A; font-family: var(--font-mono); font-weight: 700;
       font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.65rem 1.4rem;
       border-radius: 9999px; display: inline-flex; align-items: center; gap: 0.55rem;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-subtle);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); border: 1px solid var(--border-subtle);
     }
 
     .btn-pill-action:hover {
@@ -118,14 +111,6 @@
       transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.48s ease;
     }
     .deck-card:active { cursor: grabbing; }
-
-    @keyframes card-draw-up {
-      0% { transform: var(--anim-start-transform); }
-      38% { transform: var(--anim-lift-transform); box-shadow: 0 34px 58px -14px rgba(0, 0, 0, 0.45); }
-      100% { transform: var(--anim-final-transform); }
-    }
-    .deck-card.is-drawing { animation: card-draw-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards !important; z-index: 60 !important; }
-
     .deck-card[data-brand="sin"].is-active-glow { box-shadow: 0 20px 42px -10px rgba(0, 43, 73, 0.5), 0 0 28px -4px rgba(245, 130, 32, 0.45); }
     .deck-card[data-brand="pi"].is-active-glow { box-shadow: 0 20px 42px -10px rgba(23, 24, 26, 0.4), 0 0 28px -4px rgba(0, 164, 180, 0.45); }
     .deck-card[data-brand="eff"].is-active-glow { box-shadow: 0 20px 42px -10px rgba(26, 58, 52, 0.5), 0 0 28px -4px rgba(30, 95, 82, 0.45); }
@@ -160,8 +145,8 @@
       </a>
 
       <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-1 bg-[#262626] p-1.5 rounded-full border border-[#3A3A3D]">
+        <a href="#ouvir-brasil-section" class="px-4 py-1 text-xs font-mono font-bold text-[#C8C8CC] hover:text-[#FAF8F5] transition rounded-full">OUVIR BRASIL</a>
         <a href="#portfolio-section" class="px-4 py-1 text-xs font-mono font-bold text-[#C8C8CC] hover:text-[#FAF8F5] transition rounded-full">PRODUTO 3D</a>
-        <a href="#ouvir-brasil-section" class="px-4 py-1 text-xs font-mono font-bold text-[#C8C8CC] hover:text-[#FAF8F5] transition rounded-full">UX RESEARCH</a>
         <a href="#academic-papers-section" class="px-4 py-1 text-xs font-mono font-bold text-[#C8C8CC] hover:text-[#FAF8F5] transition rounded-full">PUBLICAÇÕES</a>
         <a href="#resume-extras-section" class="px-4 py-1 text-xs font-mono font-bold text-[#C8C8CC] hover:text-[#FAF8F5] transition rounded-full">CURRÍCULO</a>
       </nav>
@@ -171,7 +156,7 @@
           <i data-lucide="accessibility" class="w-5 h-5 text-[#42C0F2]"></i>
         </button>
         <a href="mailto:leo.mtr@gmail.com" class="btn-pill-action">
-          <span>CONTACTO</span>
+          <span>CONTATO</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
@@ -233,15 +218,13 @@
 
     <button id="a11y-floating-btn" class="w-14 h-14 rounded-full bg-[#17181A] hover:bg-[#262626] text-white flex items-center justify-center shadow-2xl border-2 border-[#42C0F2]/40 hover:border-[#42C0F2] transition relative" aria-label="Abrir acessibilidade" aria-expanded="false">
       <i data-lucide="accessibility" class="w-7 h-7 text-[#42C0F2]"></i>
-      <span id="a11y-audio-ping" class="hidden absolute top-0 right-0 w-4 h-4 rounded-full bg-emerald-400 animate-ping"></span>
-      <span id="a11y-audio-dot" class="hidden absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#1E1E1E]"></span>
     </button>
   </div>
 
   <!-- MAIN -->
   <main id="main-content" class="w-full flex-1 flex flex-col items-center">
 
-    <!-- HERO (MANTIDO COM FOTO CIRCULAR + CARD ESCURO) -->
+    <!-- HERO -->
     <section class="w-full max-w-7xl px-6 sm:px-12 pt-10 sm:pt-16 pb-12 border-b border-[#3A3A3D]">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-5 flex flex-col justify-center">
@@ -254,15 +237,15 @@
             <span class="font-serif-italic font-normal text-[#E85D45]">&amp; UX Researcher</span>
           </h1>
           <p class="text-sm sm:text-base text-[#C8C8CC] leading-relaxed max-w-md mb-6 font-light">
-            Bacharel em Design (FIB), convergo engenharia física (+84 produtos, ISO/ABNT/DIN/ANSI), WebAR e pesquisa empírica de usabilidade sob WCAG AAA na Rede Reabilita (FOB/USP).
+            Seguir as regras da WCAG 2.2 é essencial, mas não basta. Mostro, na prática, como testes empíricos com usuários reais garantem a autonomia de pessoas idosas em serviços de saúde pública e bancos digitais.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="mailto:leo.mtr@gmail.com" class="btn-pill-action">
               <span>ENTRAR EM CONTATO</span>
               <span class="w-5 h-5 rounded-full bg-[#17181A] text-white flex items-center justify-center text-xs">→</span>
             </a>
-            <a href="#portfolio-section" class="px-4 py-2 text-xs font-mono font-bold text-[#8E8E93] hover:text-[#FAF8F5] transition flex items-center gap-1.5">
-              <span>VER PROJETOS</span>
+            <a href="#ouvir-brasil-section" class="px-4 py-2 text-xs font-mono font-bold text-[#8E8E93] hover:text-[#FAF8F5] transition flex items-center gap-1.5">
+              <span>VER ESTUDO DE CASO</span>
               <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
             </a>
           </div>
@@ -271,8 +254,8 @@
         <div class="lg:col-span-4 flex justify-center items-center py-4">
           <div class="w-full max-w-[320px] bg-[#262626] rounded-3xl border border-[#3A3A3D] shadow-2xl px-6 py-8 flex flex-col items-center text-center">
             <div class="w-52 h-52 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-[#3A3A3D] bg-[#1E1E1E] shadow-inner mb-6 relative group/avatar">
-              <img src="foto.leo.jpeg" alt="Foto de perfil de Leonardo Rodrigues" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/avatar:scale-105" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <div class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#1E1E1E] p-2">
+              <img src="foto.leo.jpeg" alt="Fotografia de perfil de Leonardo Rodrigues" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover/avatar:scale-105" onerror="handleImageFallback(this)">
+              <div class="fallback-vector hidden absolute inset-0 flex flex-col items-center justify-center bg-[#1E1E1E] p-2">
                 <i data-lucide="camera" class="w-8 h-8 text-[#FAF8F5]/60 mb-1"></i>
                 <span class="font-mono text-[9px] font-bold text-[#E85D45] bg-[#262626] px-2 py-0.5 rounded border border-[#3A3A3D] tracking-wider">foto.leo.jpeg</span>
               </div>
@@ -286,29 +269,225 @@
         <div class="lg:col-span-3 flex flex-row lg:flex-col justify-between lg:justify-center gap-6 border-t lg:border-t-0 lg:border-l border-[#3A3A3D] pt-6 lg:pt-0 lg:pl-8">
           <div class="flex flex-col">
             <span class="font-display font-black text-3xl sm:text-4xl text-[#FAF8F5] leading-none">+84</span>
-            <span class="font-mono text-xs font-bold text-[#E85D45] uppercase tracking-wider mt-1">Produtos Industriais</span>
-            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Implantodontia, CAD paramétrico e WebAR.</span>
+            <span class="font-mono text-xs font-bold text-[#E85D45] uppercase tracking-wider mt-1">Dispositivos Físicos</span>
+            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Peças protéticas, usinagem CNC e caixas IP68.</span>
           </div>
           <div class="flex flex-col">
             <span class="font-display font-black text-3xl sm:text-4xl text-[#FAF8F5] leading-none">14</span>
             <span class="font-mono text-xs font-bold text-[#00A4B4] uppercase tracking-wider mt-1">Telas Mapeadas</span>
-            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Testes reais com idosos no SUS.</span>
+            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Testes reais com pacientes idosos no SUS.</span>
           </div>
           <div class="flex flex-col">
-            <span class="font-display font-black text-3xl sm:text-4xl text-[#FAF8F5] leading-none">3</span>
-            <span class="font-mono text-xs font-bold text-[#FAF8F5] uppercase tracking-wider mt-1">Publicações Científicas</span>
-            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">DRS2026, P&amp;D Design e TECNAUDIO.</span>
+            <span class="font-display font-black text-3xl sm:text-4xl text-[#FAF8F5] leading-none">15.4:1</span>
+            <span class="font-mono text-xs font-bold text-[#FAF8F5] uppercase tracking-wider mt-1">Contraste AAA</span>
+            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Legibilidade visual bem acima da norma.</span>
           </div>
           <div class="flex flex-col">
             <span class="font-display font-black text-3xl sm:text-4xl text-[#FAF8F5] leading-none">N=12</span>
             <span class="font-mono text-xs font-bold text-[#E85D45] uppercase tracking-wider mt-1">Testes em Campo</span>
-            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Bauru/SP e São Gonçalo do Amarante/RN.</span>
+            <span class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">Idosos com testes livres e com suporte.</span>
           </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 pt-8 border-t border-[#3A3A3D]/60 text-xs">
+        <div>
+          <h3 class="font-mono font-bold text-[#FAF8F5] uppercase tracking-wider mb-1">Produto &amp; 3D CAD</h3>
+          <p class="text-[#8E8E93] leading-relaxed">Modelagem de alta precisão (±0.005mm) em SolidWorks e Inventor para usinagem sem falhas.</p>
+        </div>
+        <div>
+          <h3 class="font-mono font-bold text-[#FAF8F5] uppercase tracking-wider mb-1">UX Research &amp; IHC</h3>
+          <p class="text-[#8E8E93] leading-relaxed">Avaliações práticas com usuários reais para identificar bloqueios que ferramentas automáticas não veem.</p>
+        </div>
+        <div>
+          <h3 class="font-mono font-bold text-[#FAF8F5] uppercase tracking-wider mb-1">DFM &amp; Biomédica</h3>
+          <p class="text-[#8E8E93] leading-relaxed">Projetos em conformidade com normas médicas (ISO/ABNT), ferramentas cirúrgicas e injeção plástica.</p>
+        </div>
+        <div>
+          <h3 class="font-mono font-bold text-[#FAF8F5] uppercase tracking-wider mb-1">Fintechs &amp; Sistemas</h3>
+          <p class="text-[#8E8E93] leading-relaxed">Eliminação de dúvidas e bloqueios em etapas de segurança, biometria e transferências Pix.</p>
         </div>
       </div>
     </section>
 
-    <!-- BARALHO 3D (MANTIDO) -->
+    <!-- CASO OUVIR BRASIL -->
+    <section id="ouvir-brasil-section" class="w-full max-w-7xl px-6 sm:px-12 py-16 border-b border-[#3A3A3D] space-y-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#00A4B4] flex items-center gap-2 mb-1">
+            <i data-lucide="activity" class="w-4 h-4"></i>
+            <span>ESTUDO DE CASO // REDE REABILITA (FOB/USP) • DRS2026</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-display font-black text-[#E85D45] mb-2">Ouvir Brasil</h2>
+          <p class="text-xs sm:text-sm text-[#C8C8CC] max-w-3xl leading-relaxed">
+            Narrativa invertida por evidência: primeiro mostramos os <strong>resultados do estudo empírico</strong> (14 telas, heatmaps Maze, Think Aloud e observação em dupla com 12 idosos), depois os <strong>redesenhos comparativos (antes/depois)</strong> e, por fim, as <strong>telas finais de resultado</strong> (semáforo 50 / 70 / 100).
+          </p>
+        </div>
+
+        <button type="button" onclick="openImageLightbox('fluxo de uso.jpg', 'Mapa Completo — Fluxo de Uso (Ouvir Brasil)', 'ARQUITETURA COMPLETA')"
+          class="self-start lg:self-auto px-4 py-2.5 rounded-full bg-[#FAF8F5] text-[#17181A] hover:bg-[#E85D45] hover:text-white font-mono text-xs font-bold flex items-center gap-2 transition shadow-lg">
+          <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          <span>VER FLUXO COMPLETO</span>
+        </button>
+      </div>
+
+      <!-- 1. RESULTADOS DO ESTUDO EMPÍRICO -->
+      <div class="bg-[#262626] border border-[#3A3A3D] rounded-2xl p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#3A3A3D] gap-4">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#E85D45]">ETAPA 01 // EVIDÊNCIA EMPÍRICA</span>
+            <h3 class="text-xl font-bold font-display text-[#FAF8F5]">14 Telas Avaliadas — Método, Técnicas &amp; Triangulação</h3>
+            <p class="text-xs text-[#8E8E93] mt-0.5">
+              12 idosos (58–74 anos, média 66,2 ± 4,99; 7 homens e 5 mulheres) em Bauru/SP (n=7) e São Gonçalo do Amarante/RN (n=5) • Ética: 7.316.451 • Figma + Maze.co
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[#1E1E1E] p-1 rounded-full border border-[#3A3A3D] self-start sm:self-auto">
+            <button class="filter-btn active px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#FAF8F5] text-[#17181A]" onclick="filterScreens('all', this)">Todos (N=12)</button>
+            <button class="filter-btn px-3 py-1 rounded-full text-xs font-mono font-bold text-[#8E8E93]" onclick="filterScreens('g1', this)">Com Ajuda (N=5)</button>
+            <button class="filter-btn px-3 py-1 rounded-full text-xs font-mono font-bold text-[#8E8E93]" onclick="filterScreens('g2', this)">Sem Ajuda (N=7)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[#1E1E1E] border border-[#3A3A3D] rounded-xl p-3.5">
+            <span class="font-mono text-[10px] font-bold text-[#E85D45] uppercase tracking-wider">01 // Think Aloud</span>
+            <p class="text-[#C8C8CC] mt-1 leading-relaxed">
+              Verbalização contínua (Ericsson &amp; Simon) com perguntas neutras do mediador para mapear modelos mentais sem induzir respostas.
+            </p>
+          </div>
+          <div class="bg-[#1E1E1E] border border-[#3A3A3D] rounded-xl p-3.5">
+            <span class="font-mono text-[10px] font-bold text-[#00A4B4] uppercase tracking-wider">02 // Observação em Dupla</span>
+            <p class="text-[#C8C8CC] mt-1 leading-relaxed">
+              Sessões em sala reservada com designer e fonoaudiólogo, registrando postura, hesitações, frustração e erros de toque por tela.
+            </p>
+          </div>
+          <div class="bg-[#1E1E1E] border border-[#3A3A3D] rounded-xl p-3.5">
+            <span class="font-mono text-[10px] font-bold text-amber-400 uppercase tracking-wider">03 // Heat Mapping (Maze.co)</span>
+            <p class="text-[#C8C8CC] mt-1 leading-relaxed">
+              Agregação de toques em Android com fones de silicone higienizados (12 tarefas sequenciais), expondo áreas mortas e falsas expectativas.
+            </p>
+          </div>
+          <div class="bg-[#1E1E1E] border border-[#3A3A3D] rounded-xl p-3.5">
+            <span class="font-mono text-[10px] font-bold text-emerald-400 uppercase tracking-wider">04 // Escala 1–5 &amp; Consenso</span>
+            <p class="text-[#C8C8CC] mt-1 leading-relaxed">
+              Dois avaliadores independentes pontuaram por vídeo (1–3 vermelho, 4 laranja, 5 verde). De 168 instâncias, 37 exigiram consenso.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-[11px] font-mono text-[#C8C8CC]">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#D6392D]"></span> Vermelho (1–3): Falha / sem progressão</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#E58E26]"></span> Laranja (4): Desvio leve / autocorreção</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#2ECC71]"></span> Verde (5): Fluência total</span>
+        </div>
+
+        <div class="divide-y divide-[#3A3A3D]/60 max-h-[360px] overflow-y-auto pr-2" id="screenRowsContainer"></div>
+
+        <div id="screenDetailBox" class="p-4 rounded-xl bg-[#2B2B2F] border border-[#4E4E55]">
+          <h4 id="detailTitle" class="font-bold text-sm text-[#FAF8F5]">Selecione uma tela</h4>
+          <p id="detailProblem" class="text-xs text-[#C8C8CC] mt-1"></p>
+          <p id="detailFix" class="text-xs text-[#00A4B4] font-mono mt-1"></p>
+        </div>
+
+        <!-- EVIDÊNCIAS VISUAIS DO ARTIGO & DRS (9 CAPTURAS .png) -->
+        <div class="pt-4 border-t border-[#3A3A3D] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-[#FAF8F5]">
+              Evidências do Artigo &amp; DRS2026 (Heatmaps, Diagnóstico &amp; Redesigns)
+            </h4>
+            <span class="font-mono text-[10px] text-[#8E8E93]">Clique em qualquer captura para ampliar e inspecionar</span>
+          </div>
+          <div id="drs-evidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 2. DECISÃO & MELHORAMENTO DE TELAS -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00A4B4]">ETAPA 02 // DECISÃO &amp; MELHORAMENTO DE TELA</span>
+            <h3 class="text-2xl font-display font-bold text-[#FAF8F5]">O que Mudou na Interface após os Testes</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="selectOuvirStep(0)" class="px-3 py-1 rounded-full bg-[#262626] border border-[#3A3A3D] text-xs font-mono font-bold text-[#FAF8F5] hover:border-[#E85D45] transition">Entrada &amp; Dados (01–04)</button>
+            <button type="button" onclick="selectOuvirStep(4)" class="px-3 py-1 rounded-full bg-[#262626] border border-[#3A3A3D] text-xs font-mono font-bold text-[#C8C8CC] hover:border-[#E85D45] transition">Calibração &amp; TDR (05–07)</button>
+          </div>
+        </div>
+
+        <div class="bg-[#2B2B2F] border border-[#3A3A3D] rounded-2xl p-4 sm:p-6 shadow-2xl">
+          <div class="flex flex-col md:flex-row gap-5 items-stretch">
+            <div id="ob-sidebar-tabs" class="flex md:flex-col items-center justify-between gap-1.5 bg-[#FAF8F5] rounded-2xl p-2 md:w-14 shrink-0 overflow-x-auto" role="tablist" aria-label="Blocos de melhoria Ouvir Brasil"></div>
+
+            <div class="flex-1 flex flex-col justify-between gap-4 min-w-0">
+              <div class="flex items-center justify-between flex-wrap gap-2 border-b border-[#3A3A3D] pb-3">
+                <span id="ob-step-label" class="font-mono text-xs font-bold text-[#FAF8F5] uppercase tracking-wider">Bloco 01 // Splashscreen</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="selectOuvirStep((currentObStep + ouvirSteps.length - 1) % ouvirSteps.length)" class="px-3 py-1 rounded-full bg-[#1E1E1E] border border-[#3A3A3D] text-[#C8C8CC] hover:text-white font-mono text-[10px] font-bold">← Anterior</button>
+                  <button type="button" onclick="selectOuvirStep((currentObStep + 1) % ouvirSteps.length)" class="px-3 py-1 rounded-full bg-[#FAF8F5] text-[#17181A] hover:bg-[#E85D45] hover:text-white font-mono text-[10px] font-bold transition">Próximo bloco →</button>
+                </div>
+              </div>
+
+              <div id="ob-frames-stage" class="grid grid-cols-1 gap-5 py-2 items-start"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <h4 id="ob-editorial-title" class="font-display font-bold text-2xl text-[#FAF8F5] mb-3">Splashscreen &amp; Identidade de Entrada</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#C8C8CC] leading-relaxed">
+            <div id="ob-editorial-col1" class="space-y-3"></div>
+            <div id="ob-editorial-col2" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TELAS FINAIS DE RESULTADO -->
+      <div class="bg-[#262626] border border-[#3A3A3D] rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#3A3A3D] pb-4">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">ETAPA 03 // TELAS FINAIS DE RESULTADO</span>
+            <h3 class="text-2xl font-display font-bold text-[#FAF8F5]">Devolutiva Semafórica &amp; Orientações Práticas</h3>
+            <p class="text-xs text-[#C8C8CC] mt-1 max-w-3xl">
+              Após validar todo o fluxo com os idosos, a tela final consolida a pontuação em três faixas (<strong>50 — Procure atendimento</strong>, <strong>70 — Atenção</strong> e <strong>100 — Bom</strong>) com instruções acionáveis em <strong>Veja o que fazer</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="selectOuvirStep(7)" class="px-4 py-2 rounded-full bg-[#FAF8F5] text-[#17181A] hover:bg-[#E85D45] hover:text-white font-mono text-xs font-bold transition self-start sm:self-auto">
+            Focar Bloco 09 no painel ↑
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <button type="button" onclick="openImageLightbox('Bloco 9_Resultados1.png', 'Resultado 50 — Procure atendimento', 'SEMÁFORO // VERMELHO')" class="group text-left bg-[#1E1E1E] border border-[#3A3A3D] hover:border-[#D6392D] rounded-2xl p-3 transition">
+            <img src="Bloco 9_Resultados1.png" alt="Resultado 50 — Procure atendimento" class="w-full h-auto rounded-xl object-contain" onerror="handleImageFallback(this)">
+            <div class="fallback-vector hidden font-mono text-[10px] text-[#D6392D] p-4 text-center">Bloco 9_Resultados1.png</div>
+            <div class="mt-2.5 px-1">
+              <div class="font-mono text-xs font-bold text-[#D6392D]">50 — Procure atendimento</div>
+              <p class="text-[11px] text-[#C8C8CC] mt-0.5">Destaca dificuldade auditiva e prioriza orientações de encaminhamento no SUS.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="openImageLightbox('Bloco 9_Resultados2.png', 'Resultado 70 — Atenção', 'SEMÁFORO // AMARELO')" class="group text-left bg-[#1E1E1E] border border-[#3A3A3D] hover:border-[#E58E26] rounded-2xl p-3 transition">
+            <img src="Bloco 9_Resultados2.png" alt="Resultado 70 — Atenção" class="w-full h-auto rounded-xl object-contain" onerror="handleImageFallback(this)">
+            <div class="fallback-vector hidden font-mono text-[10px] text-[#E58E26] p-4 text-center">Bloco 9_Resultados2.png</div>
+            <div class="mt-2.5 px-1">
+              <div class="font-mono text-xs font-bold text-[#E58E26]">70 — Atenção</div>
+              <p class="text-[11px] text-[#C8C8CC] mt-0.5">Sinaliza monitoramento periódico e recomenda acompanhamento preventivo.</p>
+            </div>
+          </button>
+
+          <button type="button" onclick="openImageLightbox('Bloco 9_Resultados3.png', 'Resultado 100 — Bom', 'SEMÁFORO // VERDE')" class="group text-left bg-[#1E1E1E] border border-[#3A3A3D] hover:border-[#2ECC71] rounded-2xl p-3 transition">
+            <img src="Bloco 9_Resultados3.png" alt="Resultado 100 — Bom" class="w-full h-auto rounded-xl object-contain" onerror="handleImageFallback(this)">
+            <div class="fallback-vector hidden font-mono text-[10px] text-[#2ECC71] p-4 text-center">Bloco 9_Resultados3.png</div>
+            <div class="mt-2.5 px-1">
+              <div class="font-mono text-xs font-bold text-[#2ECC71]">100 — Bom</div>
+              <p class="text-[11px] text-[#C8C8CC] mt-0.5">Reforça cuidados contínuos com linguagem simples e saída previsível.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARALHO 3D -->
     <section id="portfolio-section" class="w-full max-w-7xl px-6 sm:px-12 py-16 border-b border-[#3A3A3D] relative">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
@@ -318,7 +497,7 @@
           </div>
           <h2 class="text-3xl sm:text-4xl font-display font-black text-[#FAF8F5] leading-snug">Baralho Tridimensional de Dispositivos &amp; CAD</h2>
           <p class="text-xs sm:text-sm text-[#C8C8CC] max-w-2xl mt-1 leading-relaxed">
-            Clique em qualquer card para abrir. Nos projetos com pasta própria (<strong>SIN</strong>, <strong>PI</strong> e <strong>TRACTIAN</strong>), a página abre em tela cheia com botão fixo para voltar ao portfólio.
+            Clique em qualquer cartão para abrir. Nos projetos com pasta própria (<strong>SIN</strong>, <strong>PI</strong> e <strong>TRACTIAN</strong>), a página abre em tela inteira com botão fixo para voltar ao portfólio.
           </p>
         </div>
 
@@ -335,7 +514,6 @@
         </div>
 
         <div id="deck-wrapper" role="region" aria-roledescription="carousel" class="relative w-full h-full flex items-center justify-center">
-          <!-- Card 1: S.I.N. -->
           <div class="deck-card w-[250px] sm:w-[290px] h-[345px] sm:h-[395px] rounded-2xl p-5 sm:p-6 bg-white text-[#17181A] shadow-2xl flex flex-col justify-between border-2 border-[#F58220] overflow-hidden"
                tabindex="0" data-index="0" data-id="SIN" data-index-url="SIN/index.html" data-cover="SIN1.jpg" data-detail="SIN2.jpg"
                data-brand="sin" data-color="#F58220" data-title="S.I.N. SISTEMA DE IMPLANTE"
@@ -343,7 +521,7 @@
                data-client="S.I.N. Implant System" data-tools="SolidWorks, Blender 3D, Cycles, KeyShot"
                data-desc="Modelagem digital precisa de implantes de titânio com encaixe cônico Cone-Morse.">
             <div class="relative w-full h-[190px] sm:h-[210px] rounded-xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-[#F0EEE9] to-[#E3DFD5] my-auto border border-[#D5D1C8]">
-              <img src="SIN1.jpg" alt="Render 3D S.I.N." class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this, 'SIN1')">
+              <img src="SIN1.jpg" alt="Render 3D S.I.N." class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this)">
               <div class="fallback-vector hidden font-mono text-xs font-bold text-[#F58220]">S.I.N. TITANIUM</div>
             </div>
             <div class="flex justify-between items-end border-t border-[#D5D1C8] pt-2.5">
@@ -352,16 +530,15 @@
             </div>
           </div>
 
-          <!-- Card 2: P-I Brånemark -->
           <div class="deck-card w-[250px] sm:w-[290px] h-[345px] sm:h-[395px] rounded-2xl p-5 sm:p-6 bg-white text-[#17181A] shadow-2xl flex flex-col justify-between border-2 border-[#00A4B4] overflow-hidden"
                tabindex="0" data-index="1" data-id="PI" data-index-url="PI/index.html" data-cover="PI1.jpg"
-               data-gallery='[{"src":"PI2.jpg","caption":"Design do estojo.","step":"01 // LEITURABILIDADE"},{"src":"PI3.jpg","caption":"Sequência cirúrgica.","step":"02 // SEQUÊNCIA"}]'
+               data-gallery='[{"src":"PI2.jpg","caption":"Design do estojo.","step":"01 // LEGIBILIDADE"},{"src":"PI3.jpg","caption":"Sequência cirúrgica.","step":"02 // SEQUÊNCIA"}]'
                data-brand="pi" data-color="#008996" data-title="P-I BRÅNEMARK"
                data-category="Design Ergonômico &amp; Instrumental" data-subtitle="Kit Cirúrgico Guiado"
                data-client="ALG Brasil / P-I Brånemark" data-tools="SolidWorks, Inventor, KeyShot"
                data-desc="Desenvolvimento de componentes médicos, metrologia e conformidade ISO/ABNT/DIN/ANSI.">
             <div class="relative w-full h-[190px] sm:h-[210px] rounded-xl overflow-hidden bg-gradient-to-b from-[#F0EEE9] to-[#E3DFD5] flex items-center justify-center my-auto border border-[#D5D1C8]">
-              <img src="PI1.jpg" alt="P-I Brånemark" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this, 'PI1')">
+              <img src="PI1.jpg" alt="P-I Brånemark" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this)">
               <div class="fallback-vector hidden font-mono text-xs font-bold text-[#008996]">P-I GUIDED</div>
             </div>
             <div class="flex justify-between items-end border-t border-[#D5D1C8] pt-2.5">
@@ -370,7 +547,6 @@
             </div>
           </div>
 
-          <!-- Card 3: EFF Dental -->
           <div class="deck-card w-[250px] sm:w-[290px] h-[345px] sm:h-[395px] rounded-2xl p-5 sm:p-6 bg-white text-[#17181A] shadow-2xl flex flex-col justify-between border-2 border-[#1E5F52] overflow-hidden"
                tabindex="0" data-index="2" data-id="EFF" data-cover="EFF1.jpg" data-detail="EFF2.jpg"
                data-brand="eff" data-color="#1E5F52" data-title="EFF COMPONENTES"
@@ -378,7 +554,7 @@
                data-client="EFF Dental Componentes" data-tools="Autodesk Inventor, KeyShot Pro"
                data-desc="Desenho técnico e metrologia de micropeças com alta precisão.">
             <div class="relative w-full h-[190px] sm:h-[210px] rounded-xl overflow-hidden bg-gradient-to-b from-[#F0EEE9] to-[#E3DFD5] flex items-center justify-center my-auto border border-[#D5D1C8]">
-              <img src="EFF1.jpg" alt="EFF Dental" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this, 'EFF1')">
+              <img src="EFF1.jpg" alt="EFF Dental" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this)">
               <div class="fallback-vector hidden font-mono text-xs font-bold text-[#1E5F52]">EFF PRECISION</div>
             </div>
             <div class="flex justify-between items-end border-t border-[#D5D1C8] pt-2.5">
@@ -387,16 +563,15 @@
             </div>
           </div>
 
-          <!-- Card 4: TRACTIAN -->
           <div class="deck-card w-[250px] sm:w-[290px] h-[345px] sm:h-[395px] rounded-2xl p-5 sm:p-6 bg-white text-[#17181A] shadow-2xl flex flex-col justify-between border-2 border-[#1A5CFF] overflow-hidden"
                tabindex="0" data-index="3" data-id="TRACTIAN" data-index-url="TRACTIAN/index.html" data-cover="TRAC1.jpg" data-detail="TRACTIAN2.jpg"
                data-gallery='[{"src":"TRAC1.jpg","caption":"Energy Trac enclosure.","step":"01 // HARDWARE"},{"src":"TRACTIAN2.jpg","caption":"Detalhe CAD.","step":"02 // CAD"}]'
-               data-brand="tractian" data-color="#1A5CFF" data-title="TRACTIAN & CARBONEASY"
+               data-brand="tractian" data-color="#1A5CFF" data-title="TRACTIAN &amp; CARBONEASY"
                data-category="Industrial IoT &amp; WebAR" data-subtitle="Energy Trac &amp; Fibra de Carbono"
                data-client="Tractian &amp; CarbonEasy" data-tools="Inventor Pro, Blender, WebAR"
                data-desc="Enclosures paramétricos (Energy Trac), WebAR e peças em fibra de carbono.">
             <div class="relative w-full h-[190px] sm:h-[210px] rounded-xl overflow-hidden bg-gradient-to-b from-[#F0EEE9] to-[#E3DFD5] flex items-center justify-center my-auto border border-[#D5D1C8]">
-              <img src="TRAC1.jpg" alt="TRACTIAN" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this, 'TRAC1')">
+              <img src="TRAC1.jpg" alt="TRACTIAN" class="card-img-cover h-[92%] w-auto object-contain" onerror="handleImageFallback(this)">
               <div class="fallback-vector hidden font-mono text-xs font-bold text-[#1A5CFF]">SMART TRAC</div>
             </div>
             <div class="flex justify-between items-end border-t border-[#D5D1C8] pt-2.5">
@@ -415,36 +590,7 @@
       </div>
     </section>
 
-    <!-- CASO OUVIR BRASIL -->
-    <section id="ouvir-brasil-section" class="w-full max-w-7xl px-6 sm:px-12 py-16 border-b border-[#3A3A3D]">
-      <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#00A4B4] flex items-center gap-2 mb-1">
-        <i data-lucide="activity" class="w-4 h-4"></i>
-        <span>CASO EMPÍRICO // REDE REABILITA (FOB/USP)</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-display font-black text-[#FAF8F5] mb-2">Caso Ouvir Brasil — WCAG AAA &amp; Flesch-Kincaid</h2>
-      <p class="text-xs sm:text-sm text-[#C8C8CC] max-w-3xl mb-6">
-        Triangulação de tarefas simuladas, think-aloud, heatmaps, gravação audiovisual, observação estruturada, entrevistas e enquetes com 12 idosos (60+) em UBSs de Bauru/SP e São Gonçalo do Amarante/RN (WCAG 2.2 e ABNT NBR 17060).
-      </p>
-
-      <div class="bg-[#262626] border border-[#3A3A3D] rounded-2xl p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#3A3A3D] gap-4">
-          <h3 class="text-lg font-bold font-display text-[#FAF8F5]">14 Telas Avaliadas</h3>
-          <div class="flex items-center gap-1.5 bg-[#1E1E1E] p-1 rounded-full border border-[#3A3A3D]">
-            <button class="filter-btn active px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#FAF8F5] text-[#17181A]" onclick="filterScreens('all', this)">Todos (N=12)</button>
-            <button class="filter-btn px-3 py-1 rounded-full text-xs font-mono font-bold text-[#8E8E93]" onclick="filterScreens('g1', this)">Com Ajuda (N=5)</button>
-            <button class="filter-btn px-3 py-1 rounded-full text-xs font-mono font-bold text-[#8E8E93]" onclick="filterScreens('g2', this)">Sem Ajuda (N=7)</button>
-          </div>
-        </div>
-        <div class="divide-y divide-[#3A3A3D]/60 max-h-[340px] overflow-y-auto pr-2 mt-2" id="screenRowsContainer"></div>
-        <div id="screenDetailBox" class="mt-4 p-4 rounded-xl bg-[#2B2B2F] border border-[#4E4E55]">
-          <h4 id="detailTitle" class="font-bold text-sm text-[#FAF8F5]">Selecione uma tela</h4>
-          <p id="detailProblem" class="text-xs text-[#C8C8CC] mt-1"></p>
-          <p id="detailFix" class="text-xs text-[#00A4B4] font-mono mt-1"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLICAÇÕES (TODAS AS 3 DO CURRÍCULO) -->
+    <!-- PUBLICAÇÕES -->
     <section id="academic-papers-section" class="w-full max-w-7xl px-6 sm:px-12 py-16 border-b border-[#3A3A3D]">
       <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#E85D45] mb-1">PUBLICAÇÕES CIENTÍFICAS</div>
       <h2 class="text-3xl sm:text-4xl font-display font-black text-[#FAF8F5] mb-6">Coautoria em Congressos &amp; Seminários</h2>
@@ -467,7 +613,7 @@
       </div>
     </section>
 
-    <!-- EXTRAS DO CURRÍCULO (EXPERIÊNCIA, FORMAÇÃO, COMPETÊNCIAS, IDIOMAS, CURSOS) -->
+    <!-- EXTRAS DO CURRÍCULO -->
     <section id="resume-extras-section" class="w-full max-w-7xl px-6 sm:px-12 py-16 border-b border-[#3A3A3D] space-y-10">
       <div>
         <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#00A4B4] mb-1">CURRÍCULO COMPLETO</div>
@@ -475,7 +621,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Experiência & Formação -->
         <div class="lg:col-span-7 space-y-4">
           <h3 class="font-mono text-xs font-bold uppercase text-[#E85D45] tracking-wider">Experiência Profissional</h3>
           <div class="space-y-3">
@@ -512,7 +657,6 @@
           </div>
         </div>
 
-        <!-- Competências, Idiomas & Cursos -->
         <div class="lg:col-span-5 space-y-4">
           <h3 class="font-mono text-xs font-bold uppercase text-[#E85D45] tracking-wider">Competências &amp; Ferramentas</h3>
           <div class="bg-[#262626] border border-[#3A3A3D] rounded-xl p-4 text-xs text-[#C8C8CC] space-y-2">
@@ -550,7 +694,7 @@
 
   </main>
 
-  <!-- MODAL (EFF DENTAL / FALLBACK) -->
+  <!-- MODAL (BARALHO 3D) -->
   <div id="project-modal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
     <div id="modal-card" class="bg-[#262626] text-[#F5F5F7] w-full max-w-2xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#3A3A3D] transform scale-95 transition-transform duration-300 flex flex-col gap-5 max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-start border-b border-[#3A3A3D] pb-4">
@@ -594,18 +738,18 @@
     <div class="flex justify-between items-center">
       <span id="lightbox-step-badge" class="font-mono text-xs font-bold text-[#E85D45]">DETALHE</span>
       <div class="flex items-center gap-2">
-        <button onclick="zoomLightbox(0.2)" class="w-10 h-10 rounded-full bg-white/10 text-white font-bold">+</button>
-        <button onclick="zoomLightbox(-0.2)" class="w-10 h-10 rounded-full bg-white/10 text-white font-bold">-</button>
+        <button onclick="zoomLightbox(0.25)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
+        <button onclick="zoomLightbox(-0.25)" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">-</button>
         <button onclick="closeLightbox()" class="px-4 py-2 rounded-full bg-[#E85D45] text-white font-mono text-xs font-bold">✕ FECHAR</button>
       </div>
     </div>
-    <div class="flex-1 flex items-center justify-center my-4">
-      <img id="lightbox-img" src="PI1.jpg" alt="Zoom" class="max-w-full max-h-[75vh] object-contain transition-transform duration-200">
+    <div class="flex-1 flex items-center justify-center my-4 overflow-auto">
+      <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[78vh] object-contain transition-transform duration-200 origin-center">
     </div>
     <p id="lightbox-caption" class="text-center text-xs text-neutral-200"></p>
   </div>
 
-  <!-- OVERLAY PARA EXIBIR AS PÁGINAS DOS PROJETOS (SIN, PI, TRACTIAN) COM BOTÃO DE VOLTAR -->
+  <!-- OVERLAY PARA EXIBIR AS PÁGINAS DOS PROJETOS -->
   <div id="project-iframe-overlay" class="fixed inset-0 z-[80] bg-[#1E1E1E] flex flex-col opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true">
     <div class="w-full px-4 sm:px-6 py-3 bg-[#1A1A1C] border-b border-[#3A3A3D] flex items-center justify-between gap-4 shrink-0">
       <button id="iframe-back-btn" class="px-4 py-2 rounded-full bg-[#FAF8F5] hover:bg-[#E85D45] text-[#17181A] hover:text-white font-mono text-xs font-bold flex items-center gap-2 transition shadow-md cursor-pointer">
@@ -633,11 +777,231 @@
   </footer>
 
   <script>
+    // --- EVIDÊNCIAS DO ARTIGO & DRS2026 (NOMES EXATOS .png) ---
+    const drsEvidenceItems = [
+      {
+        src: "Captura de tela 2026-12-29 161715.png",
+        title: "Sequência Inicial (Telas 1–14)",
+        note: "Mapa das 14 telas testadas em campo: 7 telas (4, 5, 7, 9, 10, 11 e 12) tiveram falhas em metade ou mais dos idosos."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161733.png",
+        title: "Heatmap — Seletor de Idade",
+        note: "Concentração de toques fora da roleta vertical e em áreas mortas, evidenciando falta de familiaridade com o carrossel."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161756.png",
+        title: "Diagnóstico + Heatmap + Redesign (Nascimento)",
+        note: "Triangulação que justificou trocar a idade por ano de nascimento (4 dígitos), botões na base e instrução explícita."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161822.png",
+        title: "Redesign — Tela Sexo",
+        note: "Cabeçalho neutro para evitar confusão com botão, instrução 'Escolha uma opção' e controles Voltar/Seguir na base."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161833.png",
+        title: "Redesign — Tela Nascimento",
+        note: "Campo numérico direto substituiu a roleta de 5 itens visíveis, reduzindo bloqueios no Grupo 1 e Grupo 2."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161903.png",
+        title: "Redesign — Fones & Bluetooth",
+        note: "Ilustrações de celular, fone e Bluetooth reforçaram remoção de ruído e conexão antes da triagem."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161917.png",
+        title: "Redesign — Ruído Ambiente",
+        note: "Botão 'Pronto' condicionado à medição do ambiente para impedir que os participantes pulassem a calibração."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161932.png",
+        title: "Redesign — Volume & Orientações TDR",
+        note: "Ajuste de volume e instruções divididas em tópicos curtos antes do disparo dos 3 dígitos no ruído."
+      },
+      {
+        src: "Captura de tela 2026-12-29 161943.png",
+        title: "Redesign — Teclado TDR",
+        note: "Troca de 'tente adivinhar' por 'tente chutar', substituição de 'Início' por 'Voltar' e reforço ergonômico."
+      }
+    ];
+
+    function renderDrsEvidenceGrid() {
+      const grid = document.getElementById('drs-evidence-grid');
+      if (!grid) return;
+      grid.innerHTML = drsEvidenceItems.map(item => `
+        <button type="button" onclick="openImageLightbox('${item.src}', '${item.title} — ${item.note}', 'DRS2026 // EVIDÊNCIA')"
+          class="group text-left bg-[#1E1E1E] border border-[#3A3A3D] hover:border-[#E85D45] rounded-xl p-3 flex flex-col gap-2 transition focus:outline-none">
+          <div class="rounded-lg overflow-hidden bg-white p-1.5 flex items-center justify-center min-h-[150px]">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-36 object-contain transition-transform duration-300 group-hover:scale-[1.03]" onerror="handleImageFallback(this)">
+            <div class="fallback-vector hidden font-mono text-[10px] text-[#E85D45] text-center p-2">${item.src}</div>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] font-bold text-[#FAF8F5] group-hover:text-[#E85D45] transition">${item.title}</div>
+            <p class="text-[11px] text-[#8E8E93] leading-snug mt-0.5">${item.note}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // --- FLUXO INTERATIVO OUVIR BRASIL (BLOCOS 01 A 09) ---
+    const ouvirSteps = [
+      {
+        code: "01",
+        label: "Bloco 01 // Splashscreen",
+        title: "Splashscreen & Identidade de Entrada",
+        col1: `<p>A <em>splash screen</em> cria a primeira conexão afetiva e institucional com o usuário na abertura do aplicativo, representando a pluralidade do Brasil sem recorrer a estereótipos de tons de pele.</p>`,
+        col2: `<p>Nos testes em campo, uma abertura limpa e de alto contraste reduziu a sensação de travamento em aparelhos mais simples e preparou o leitor para a triagem.</p>`,
+        frames: [{ caption: "Splashscreen", src: "Bloco 1_Splashscreen _Ouvir Brasil.png", fallbackSrc: "Bloco 1_Splashscreen_Ouvir Brasil.png" }]
+      },
+      {
+        code: "02",
+        label: "Bloco 02 // Login & Chamada",
+        title: "Login & Chamada para Ação",
+        col1: `<p>As telas de <strong>Login</strong> e <strong>Chamada</strong> convidam o usuário e perguntam sobre a saúde auditiva de forma acolhedora. O termo 'Login' gerou receio de fraude nos testes iniciais e foi refinado com vínculo à Rede Reabilita.</p>`,
+        col2: `<p>A chamada (<em>"Você escuta bem? Teste agora!"</em>) separa autenticação de convite, deixa claro o critério +18 e concentra tudo em um único botão <strong>Iniciar</strong>.</p>`,
+        frames: [
+          { caption: "Login", src: "Bloco 2_Login..png", fallbackSrc: "Bloco 2_Login.png" },
+          { caption: "Chamada", src: "Bloco 2_Chamada..png", fallbackSrc: "Bloco 2_Chamada.png" }
+        ]
+      },
+      {
+        code: "03",
+        label: "Bloco 03 // D/E Sexo, Idade & GPS",
+        title: "Coleta Epidemiológica: Sexo, Idade & GPS",
+        col1: `<p>Dados de <strong>sexo, idade e GPS</strong> sustentam políticas públicas e ações para grupos minoritários. A roleta de idade falhou em 8/12 participantes e deu lugar ao ano de nascimento em 4 dígitos.</p>`,
+        col2: `<p>Na etapa de GPS, privacidade e autonomia são explícitas com <strong>Permitir localização</strong> e <strong>Prefiro não informar</strong> no mesmo peso visual.</p>`,
+        frames: [
+          { caption: "D/E Sexo", src: "Bloco 3_DE_Sexo..png", fallbackSrc: "Bloco 3_DE_Sexo.png" },
+          { caption: "D/E Idade", src: "Bloco 3_DE_Idade.png" },
+          { caption: "D/E GPS", src: "Bloco 3_DE_GPS.png" }
+        ]
+      },
+      {
+        code: "04",
+        label: "Bloco 04 // Tela de Início",
+        title: "Iniciar com Botão Circular",
+        col1: `<p>A tela inicial reduz o estresse cognitivo ao destinar a interface a uma única ação: o botão circular <strong>Iniciar</strong>, evitando rotas concorrentes.</p>`,
+        col2: `<p>O alvo ampliado e o contraste elevado protegem contra toques acidentais antes da calibração de ambiente, fones e volume.</p>`,
+        frames: [{ caption: "Tela de Início (Botão Circular)", src: "Bloco 4_Tela de início_Iniciar com botão circular.png" }]
+      },
+      {
+        code: "05",
+        label: "Bloco 05 // Pré-teste & Calibração",
+        title: "Ruído Ambiente, Fones & Volume",
+        col1: `<p>Por ser um app de triagem e saúde auditiva, é indispensável mapear o ambiente e verificar os fones de ouvido, capacitando o usuário para um resultado confiável.</p>`,
+        col2: `<p>As evidências do DRS2026 levaram a ilustrações de fone/Bluetooth, medidor em arco (<em>SILENCIOSO</em>) e bloqueio do botão até a medição do ruído.</p>`,
+        frames: [
+          { caption: "Calibração — Medidor Arco", src: "Bloco 5_Pré-teste_calibração Med Arco.png" },
+          { caption: "Calibração — Fones", src: "Bloco 5_Pré-teste_calibração Med Fone.png" },
+          { caption: "Calibração — Volume", src: "Bloco 5_Pré-teste_calibração Med Volume.png" }
+        ]
+      },
+      {
+        code: "06",
+        label: "Bloco 06 // Instrução, Confirmação & Iniciar",
+        title: "Instruções & Treino Guiado",
+        col1: `<p>Antes do teste oficial, orientações curtas (23 grupos de números, sem pausas) e demonstração opcional capacitam o usuário sem sobrecarga.</p>`,
+        col2: `<p>O aquecimento (<em>"Primeiro vamos treinar"</em>) antecede o disparo final (<em>"Agora é pra valer!"</em>), repetindo o padrão circular aprendido.</p>`,
+        frames: [
+          { caption: "Instrução", src: "Bloco 6_Instrução.png" },
+          { caption: "Confirmação", src: "Bloco 6_Confirmação.png" },
+          { caption: "Iniciar", src: "Bloco 6_Iniciar.png" }
+        ]
+      },
+      {
+        code: "07",
+        label: "Bloco 07 // Teclado Numérico de Resposta (TDR)",
+        title: "Ergonomia de Pegada & Resposta Visual",
+        col1: `<p>O teclado customizado oferece resposta visual imediata e ergonomia de pegada, eliminando cliques acidentais observados no teclado padrão do sistema.</p>`,
+        col2: `<p>Os 3 slots superiores, o apagar (<strong>X</strong>), os botões circulares e a confirmação em âmbar (<strong>✓</strong>) mantêm ritmo constante na rodada <code>3/23</code>.</p>`,
+        frames: [{ caption: "Teclado Numérico (Resposta / Dígito)", src: "Bloco 7_Teclado numérico_resposta_código_dígito.png" }]
+      },
+      {
+        code: "09",
+        label: "Bloco 09 // Resultados (50 / 70 / 100)",
+        title: "Padrão Semafórico & Próximos Passos",
+        col1: `<p>O resultado segue o padrão semafórico (<strong>50 — Procure atendimento</strong>, <strong>70 — Atenção</strong> e <strong>100 — Bom</strong>) com orientações em <strong>Veja o que fazer</strong>.</p>`,
+        col2: `<p>Para testes desfavoráveis, o destaque semântico orienta o próximo passo sem gerar alarme, enquanto <strong>Sair</strong> encerra a sessão com clareza.</p>`,
+        frames: [
+          { caption: "Resultado 50", src: "Bloco 9_Resultados1.png" },
+          { caption: "Resultado 70", src: "Bloco 9_Resultados2.png" },
+          { caption: "Resultado 100", src: "Bloco 9_Resultados3.png" }
+        ]
+      }
+    ];
+
+    let currentObStep = 0;
+
+    function renderObSidebar() {
+      const container = document.getElementById('ob-sidebar-tabs');
+      if (!container) return;
+      container.innerHTML = ouvirSteps.map((s, i) => `
+        <button type="button" onclick="selectOuvirStep(${i})" id="ob-step-btn-${i}"
+          class="ob-step-btn shrink-0 w-10 h-9 md:w-full md:h-10 rounded-xl font-mono text-[10px] font-bold flex items-center justify-center transition-all"
+          title="${s.label}">${s.code}</button>
+      `).join('');
+    }
+
+    function selectOuvirStep(idx) {
+      currentObStep = idx;
+      const step = ouvirSteps[idx];
+      if (!step) return;
+
+      document.getElementById('ob-step-label').textContent = step.label;
+      document.getElementById('ob-editorial-title').textContent = step.title;
+      document.getElementById('ob-editorial-col1').innerHTML = step.col1;
+      document.getElementById('ob-editorial-col2').innerHTML = step.col2;
+
+      ouvirSteps.forEach((_, i) => {
+        const btn = document.getElementById(`ob-step-btn-${i}`);
+        if (!btn) return;
+        const active = i === idx;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'ob-step-btn shrink-0 w-10 h-9 md:w-full md:h-10 rounded-xl bg-[#E85D45] text-white font-mono text-[10px] font-bold flex items-center justify-center transition-all shadow'
+          : 'ob-step-btn shrink-0 w-10 h-9 md:w-full md:h-10 rounded-xl text-[#17181A]/60 hover:bg-black/5 font-mono text-[10px] font-bold flex items-center justify-center transition-all';
+      });
+
+      const stage = document.getElementById('ob-frames-stage');
+      stage.className = step.frames.length === 1
+        ? 'grid grid-cols-1 max-w-[270px] mx-auto py-2'
+        : step.frames.length === 2
+          ? 'grid grid-cols-1 sm:grid-cols-2 max-w-[560px] mx-auto gap-5 py-2'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 py-2';
+
+      stage.innerHTML = step.frames.map(f => {
+        const fallbackAttr = f.fallbackSrc
+          ? `data-fallback="${f.fallbackSrc}" onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback='1'; this.src=this.dataset.fallback; } else { handleImageFallback(this); }"`
+          : `onerror="handleImageFallback(this)"`;
+        return `
+          <button type="button" onclick="openImageLightbox('${f.src}', '${f.caption}', '${step.label}')" class="group flex flex-col gap-1.5 text-left focus:outline-none">
+            <span class="font-mono text-[11px] text-[#C8C8CC] group-hover:text-[#E85D45] transition truncate">${f.caption}</span>
+            <div class="rounded-2xl overflow-hidden border border-[#3A3A3D] group-hover:border-[#E85D45] bg-[#1E1E1E] shadow-xl transition-all p-1.5 min-h-[220px] flex items-center justify-center relative">
+              <img src="${f.src}" alt="${f.caption}" class="w-full h-auto rounded-xl object-contain transition-transform duration-300 group-hover:scale-[1.02]" ${fallbackAttr}>
+              <div class="fallback-vector hidden font-mono text-[10px] text-[#E85D45] text-center p-3">Imagem não encontrada:<br>${f.src}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // --- TABELA 14 TELAS (DRS2026) ---
     const screenDataset = [
-      { id: 1, name: "Tela 1: Início", red: 4, amber: 0, green: 8, g1_red: 4, g1_amber: 0, g1_green: 1, g2_red: 0, g2_amber: 0, g2_green: 7, problem: "Letras maiores e contraste mais forte.", fix: "Contraste elevado para 9.02:1." },
-      { id: 2, name: "Tela 2: Login", red: 3, amber: 4, green: 5, g1_red: 3, g1_amber: 0, g1_green: 2, g2_red: 0, g2_amber: 4, g2_green: 3, problem: "Termo 'Login' gerou receio de golpe.", fix: "Substituído por 'Entrar'." },
-      { id: 4, name: "Tela 4: Idade", red: 8, amber: 1, green: 3, g1_red: 5, g1_amber: 0, g1_green: 0, g2_red: 3, g2_amber: 1, g2_green: 3, problem: "Roleta vertical confusa.", fix: "Teclado numérico direto." },
-      { id: 7, name: "Tela 7: Fone", red: 9, amber: 1, green: 2, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 5, g2_amber: 0, g2_green: 2, problem: "Instrução textual insuficiente.", fix: "Ilustração explicativa." }
+      { id: 1, name: "Tela 1: Chamada Inicial", red: 4, amber: 0, green: 8, g1_red: 4, g1_amber: 0, g1_green: 1, g2_red: 0, g2_amber: 0, g2_green: 7, problem: "Leitura principal pouco destacada para parte do grupo com suporte.", fix: "Texto centralizado em negrito e maior foco visual no convite." },
+      { id: 2, name: "Tela 2: Login / Entrar", red: 3, amber: 4, green: 5, g1_red: 3, g1_amber: 0, g1_green: 2, g2_red: 0, g2_amber: 4, g2_green: 3, problem: "Termo em inglês 'Login' gerou dúvida e receio de golpe.", fix: "Substituído por 'Entrar' em português, com acesso direto." },
+      { id: 3, name: "Tela 3: Sexo", red: 5, amber: 6, green: 1, g1_red: 2, g1_amber: 3, g1_green: 0, g2_red: 3, g2_amber: 3, g2_green: 1, problem: "Cabeçalho colorido parecia botão e as setas laterais não eram reconhecidas.", fix: "Cor do cabeçalho alterada, instrução explícita e setas na base." },
+      { id: 4, name: "Tela 4: Idade (Roleta)", red: 8, amber: 1, green: 3, g1_red: 5, g1_amber: 0, g1_green: 0, g2_red: 3, g2_amber: 1, g2_green: 3, problem: "Roleta vertical confusa: 8/12 não encontraram a idade nem tentaram arrastar.", fix: "Trocado por campo numérico para digitar o ano de nascimento (4 dígitos)." },
+      { id: 5, name: "Tela 5: Localização", red: 6, amber: 2, green: 4, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 2, g2_amber: 1, g2_green: 4, problem: "Posição das setas e cabeçalho geravam dúvida sobre como avançar.", fix: "Cabeçalho ajustado, instrução direta e setas claras." },
+      { id: 6, name: "Tela 6: Início (Botão Circular)", red: 2, amber: 4, green: 6, g1_red: 2, g1_amber: 2, g1_green: 1, g2_red: 0, g2_amber: 2, g2_green: 5, problem: "Rótulo 'Início' no rodapé duplicava a ideia do botão central 'Iniciar'.", fix: "Rótulo inferior alterado para 'Menu', reduzindo ambiguidade." },
+      { id: 7, name: "Tela 7: Verificar Fone", red: 9, amber: 1, green: 2, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 5, g2_amber: 0, g2_green: 2, problem: "Instrução apenas textual gerou a maior taxa de falha (9/12).", fix: "Ilustração de celular, fone e Bluetooth com texto simplificado." },
+      { id: 8, name: "Tela 8: Ruído Ambiente", red: 5, amber: 3, green: 4, g1_red: 3, g1_amber: 1, g1_green: 1, g2_red: 2, g2_amber: 2, g2_green: 3, problem: "Participantes pulavam a etapa antes de medir o ruído.", fix: "Botão 'Pronto' só fica ativo após a medição do ambiente." },
+      { id: 9, name: "Tela 9: Conectar Fone", red: 8, amber: 3, green: 1, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 4, g2_amber: 2, g2_green: 1, problem: "Muitos usuários não conectavam nem colocavam o fone na orelha.", fix: "Reforço iconográfico + tela lembrete para pôr o fone." },
+      { id: 10, name: "Tela 10: Ajustar Volume", red: 6, amber: 3, green: 3, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 2, g2_amber: 2, g2_green: 3, problem: "Setas pouco evidentes e instrução extensa (P6 sem registro no G2).", fix: "Instrução simplificada e navegação reposicionada na base." },
+      { id: 11, name: "Tela 11: Instruções do TDR", red: 6, amber: 3, green: 3, g1_red: 4, g1_amber: 1, g1_green: 0, g2_red: 2, g2_amber: 2, g2_green: 3, problem: "Dificuldade em absorver o bloco de texto antes do início.", fix: "Texto quebrado em 3 tópicos curtos com botão 'Iniciar' destacado." },
+      { id: 12, name: "Tela 12: TDR — Rodada 1", red: 6, amber: 1, green: 5, g1_red: 4, g1_amber: 0, g1_green: 1, g2_red: 2, g2_amber: 1, g2_green: 4, problem: "Dúvida inicial na instrução 'tente adivinhar' caso não ouvisse.", fix: "Troca para 'tente chutar' e botão 'Voltar'." },
+      { id: 13, name: "Tela 13: TDR — Rodada 2", red: 5, amber: 5, green: 2, g1_red: 5, g1_amber: 0, g1_green: 0, g2_red: 0, g2_amber: 5, g2_green: 2, problem: "Grupo com suporte ainda travava na dinâmica de digitar os 3 dígitos.", fix: "Manutenção da consistência visual e simplificação da instrução." },
+      { id: 14, name: "Tela 14: TDR — Rodada 3", red: 3, amber: 2, green: 7, g1_red: 3, g1_amber: 1, g1_green: 1, g2_red: 0, g2_amber: 1, g2_green: 6, problem: "Melhor desempenho no teste após aprendizado nas rodadas anteriores.", fix: "Consolidou a curva de aprendizado do teclado customizado." }
     ];
     let currentScreenFilter = 'all';
 
@@ -651,7 +1015,7 @@
         const g = currentScreenFilter === 'g1' ? s.g1_green : currentScreenFilter === 'g2' ? s.g2_green : s.green;
         const total = currentScreenFilter === 'g1' ? 5 : currentScreenFilter === 'g2' ? 7 : 12;
         const row = document.createElement('div');
-        row.className = 'grid grid-cols-[110px_1fr_90px] items-center gap-3 py-2.5 px-2 hover:bg-[#323238] rounded cursor-pointer';
+        row.className = 'grid grid-cols-[110px_1fr_95px] items-center gap-3 py-2.5 px-2 hover:bg-[#323238] rounded cursor-pointer';
         row.onclick = () => {
           document.getElementById('detailTitle').textContent = s.name;
           document.getElementById('detailProblem').textContent = 'Barreira: ' + s.problem;
@@ -669,9 +1033,10 @@
       renderScreenRows();
     }
 
+    // --- BARALHO 3D ---
     const cards = Array.from(document.querySelectorAll('.deck-card'));
     const indicatorsContainer = document.getElementById('deck-indicators');
-    let currentMode = 'fan', activeIndex = 0, previousIndex = 0, mouseTiltX = 0, mouseTiltY = 0;
+    let currentMode = 'fan', activeIndex = 0, mouseTiltX = 0, mouseTiltY = 0;
 
     function getSpacingMultiplier() { return window.innerWidth < 640 ? 0.58 : window.innerWidth < 768 ? 0.8 : 1.0; }
     function computeCardTransform(i, active, txTilt = 0, tyTilt = 0) {
@@ -680,7 +1045,7 @@
       if (currentMode === 'fan') { tx = offset * 160 * mult + txTilt * 5; ty = abs * 12 + tyTilt * 2.5; }
       else if (currentMode === 'stacked') { tx = offset * 30 * mult + txTilt * 4; ty = abs * 6 + tyTilt * 2; tz = -abs * 72; rz = offset * 2.5; s = 1 - abs * 0.05; }
       else { tx = offset * 190 * mult; tz = -abs * 24; rz = 0; ry = 0; s = abs === 0 ? 1.04 : 0.94; }
-      return { tx, ty, tz, rz, ry, abs, transformString: `translate3d(${tx}px,${ty}px,${tz}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${-tyTilt*3.5}deg) scale(${s})` };
+      return { abs, transformString: `translate3d(${tx}px,${ty}px,${tz}px) rotateZ(${rz}deg) rotateY(${ry}deg) rotateX(${-tyTilt*3.5}deg) scale(${s})` };
     }
 
     function updateCards(anim = false) {
@@ -695,17 +1060,17 @@
       cards.forEach((card, i) => {
         const b = document.createElement('button');
         b.className = `h-2 rounded-full transition-all ${i === activeIndex ? 'w-6 bg-[#E85D45]' : 'w-2 bg-[#4E4E55]'}`;
-        b.onclick = () => { previousIndex = activeIndex; activeIndex = i; updateCards(true); };
+        b.onclick = () => { activeIndex = i; updateCards(true); };
         indicatorsContainer.appendChild(b);
       });
     }
 
-    function setActiveIndex(i) { previousIndex = activeIndex; activeIndex = (i + cards.length) % cards.length; updateCards(true); }
+    function setActiveIndex(i) { activeIndex = (i + cards.length) % cards.length; updateCards(true); }
     document.getElementById('nav-next-btn').onclick = () => setActiveIndex(activeIndex + 1);
     document.getElementById('nav-prev-btn').onclick = () => setActiveIndex(activeIndex - 1);
-    document.getElementById('btn-fan').onclick = (e) => { currentMode = 'fan'; updateCards(true); };
-    document.getElementById('btn-stack').onclick = (e) => { currentMode = 'stacked'; updateCards(true); };
-    document.getElementById('btn-grid').onclick = (e) => { currentMode = 'grid'; updateCards(true); };
+    document.getElementById('btn-fan').onclick = () => { currentMode = 'fan'; updateCards(true); };
+    document.getElementById('btn-stack').onclick = () => { currentMode = 'stacked'; updateCards(true); };
+    document.getElementById('btn-grid').onclick = () => { currentMode = 'grid'; updateCards(true); };
 
     const iframeOverlay = document.getElementById('project-iframe-overlay');
     const iframeEl = document.getElementById('project-iframe');
@@ -714,7 +1079,6 @@
     const iframeBackBtn = document.getElementById('iframe-back-btn');
 
     function closeProjectOverlay() {
-      if (!iframeOverlay) return;
       iframeOverlay.classList.add('opacity-0', 'pointer-events-none');
       iframeOverlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -773,17 +1137,23 @@
     const lightboxModal = document.getElementById('lightbox-modal');
     function openLightbox() {
       const item = currentGallery[currentSlideIndex]; if (!item) return;
-      lightboxZoom = 1; document.getElementById('lightbox-img').style.transform = 'scale(1)';
-      document.getElementById('lightbox-img').src = item.src;
-      document.getElementById('lightbox-caption').textContent = item.caption;
+      openImageLightbox(item.src, item.caption, item.step || 'DETALHE');
+    }
+    function openImageLightbox(src, caption, badge) {
+      lightboxZoom = 1;
+      const img = document.getElementById('lightbox-img');
+      img.style.transform = 'scale(1)';
+      img.src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      document.getElementById('lightbox-step-badge').textContent = badge || 'DETALHE';
       lightboxModal.classList.remove('opacity-0', 'pointer-events-none');
     }
     function closeLightbox() { lightboxModal.classList.add('opacity-0', 'pointer-events-none'); }
-    function zoomLightbox(d) { lightboxZoom = Math.max(0.8, Math.min(3, lightboxZoom + d)); document.getElementById('lightbox-img').style.transform = `scale(${lightboxZoom})`; }
+    function zoomLightbox(d) { lightboxZoom = Math.max(0.75, Math.min(4, lightboxZoom + d)); document.getElementById('lightbox-img').style.transform = `scale(${lightboxZoom})`; }
 
     window.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (iframeOverlay && !iframeOverlay.classList.contains('opacity-0')) closeProjectOverlay();
+      if (!iframeOverlay.classList.contains('opacity-0')) closeProjectOverlay();
       else if (!lightboxModal.classList.contains('opacity-0')) closeLightbox();
       else if (!modal.classList.contains('opacity-0')) closeModal();
     });
@@ -798,6 +1168,10 @@
       if (window.lucide) lucide.createIcons();
       updateCards(false);
       renderScreenRows();
+      renderDrsEvidenceGrid();
+      renderObSidebar();
+      selectOuvirStep(0);
+
       document.getElementById('detailTitle').textContent = screenDataset[0].name;
       document.getElementById('detailProblem').textContent = 'Barreira: ' + screenDataset[0].problem;
       document.getElementById('detailFix').textContent = 'Solução: ' + screenDataset[0].fix;
